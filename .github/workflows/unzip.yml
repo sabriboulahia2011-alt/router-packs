@@ -15,13 +15,12 @@ jobs:
 
       - name: Extract all ZIP files
         run: |
-         mkdir -p ./extracted_code
-          
+          mkdir -p ./extracted_code
           for file in *.zip; do
             if [ -f "$file" ]; then
               folder_name="${file%.zip}"
               echo "Extracting $file into ./extracted_code/$folder_name ..."
-              unzip -o "$file" -d "./extracted_code/$folder_name"
+              unzip -o "$file" -d "./extracted_code/$folder_name" || true
             fi
           done
 
@@ -30,9 +29,10 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add ./extracted_code
+          
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
             git commit -m "Automatically extracted all zip files"
             git push
-          end
+          fi
