@@ -1,5 +1,7 @@
 name: Unzip All Packages Automatically
-
+permissions:
+  contents: write
+  
 on:
   push:
     paths:
